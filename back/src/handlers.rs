@@ -31,8 +31,6 @@ pub struct ErrorResponse {
     pub timestamp: Option<String>,
 }
 
-const MAX_ARRAY_SIZE: usize = 10_000;
-
 pub async fn binary_search_handler(
     axum::extract::Extension(trace_ctx): axum::extract::Extension<
         crate::trace_context::TraceContext,
@@ -52,7 +50,7 @@ pub async fn binary_search_handler(
             &trace_ctx,
         ));
     }
-    if payload.haystack.len() > MAX_ARRAY_SIZE {
+    if payload.haystack.len() > services::MAX_HAYSTACK_SIZE {
         return Err(create_error_response(
             StatusCode::PAYLOAD_TOO_LARGE,
             "http://localhost:3000/errors/array-too-large",
@@ -60,7 +58,7 @@ pub async fn binary_search_handler(
             &format!(
                 "Array size {} exceeds maximum allowed size of {}",
                 payload.haystack.len(),
-                MAX_ARRAY_SIZE
+                services::MAX_HAYSTACK_SIZE,
             ),
             &trace_ctx,
         ));
