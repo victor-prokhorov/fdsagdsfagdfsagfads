@@ -90,9 +90,12 @@ version = "0.1.0"
 dependencies = [
  "axum",
  "chrono",
+ "http-body-util",
+ "mime",
  "serde",
  "serde_json",
  "tokio",
+ "tower",
  "tracing",
  "tracing-subscriber",
  "uuid",
