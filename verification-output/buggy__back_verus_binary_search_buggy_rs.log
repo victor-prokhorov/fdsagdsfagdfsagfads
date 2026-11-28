@@ -1,0 +1,20 @@
+note: while loop: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+  --> /home/victorprokhorov/fdsagdsfagdfsagfads/back/verus/binary_search_buggy.rs:25:5
+   |
+25 |     while left <= right
+   |     ^^^^^^^^^^^^^^^^^^^
+
+error: decreases not satisfied at end of loop
+  --> /home/victorprokhorov/fdsagdsfagdfsagfads/back/verus/binary_search_buggy.rs:25:5
+   |
+25 |     while left <= right
+   |     ^^^^^^^^^^^^^^^^^^^
+
+error: possible arithmetic underflow/overflow
+  --> /home/victorprokhorov/fdsagdsfagdfsagfads/back/verus/binary_search_buggy.rs:33:19
+   |
+33 |         let mid = (left + right) / 2;
+   |                   ^^^^^^^^^^^^^^
+
+verification results:: 1 verified, 1 errors
+error: aborting due to 2 previous errors

@@ -1,0 +1,29 @@
+1. TLA+ (TLC): all sorted arrays len 0-5, values 1-5, needles 0-6
+  correct: safety, correctness, termination        PASS (as expected)
+  buggy: termination violated                      FAIL (as expected)
+2. Verus: unbounded proof (SMT) of an annotated copy
+  copies identical to src/search.rs                PASS (as expected)
+  correct: src/services.rs                         PASS (as expected)
+  buggy: back/verus/binary_search_buggy.rs         FAIL (as expected)
+3. Kani: bounded model checking, every array len 0-5, any i32
+  correct: needle present => found                 PASS (as expected)
+  correct: needle absent => None                   PASS (as expected)
+  buggy: terminates                                FAIL (as expected)
+4. PropTest + HTTP tests
+  cargo test                                       PASS (as expected)
+5. Aeneas + Lean: proofs about the Rust code translated to Lean
+  charon + aeneas generate Lean                    PASS (as expected)
+  correct: proved, buggy: proved to hang           PASS (as expected)
+6. Runtime demo
+  correct answers, buggy hangs on 4 and 0          PASS (as expected)
+    needle  5: correct = Some(2)
+               buggy   = Some(2)
+    needle 10: correct = None
+               buggy   = None
+    needle  4: correct = None
+               buggy   = HANGS (no answer after 500ms)
+    needle  0: correct = None
+               buggy   = HANGS (no answer after 500ms)
+
+All checks behaved as expected.
+Full logs: verification-output/

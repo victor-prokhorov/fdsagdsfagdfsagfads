@@ -1,6 +1,6 @@
 use crate::handlers;
 use crate::middlewares;
-use axum::{Router, middleware, routing::post};
+use axum::{middleware, routing::post, Router};
 
 pub fn create_app() -> Router {
     Router::new()
@@ -70,11 +70,15 @@ mod tests {
         proptest! {
             #[test]
             fn needle_is_at_the_right_index(
-                haystack in prop::collection::vec(any::<i32>(), 1..=crate::services::MAX_HAYSTACK_SIZE),
-                needle: i32
+                mut haystack in prop::collection::vec(any::<i32>(), 1..=crate::services::MAX_HAYSTACK_SIZE),
+                random_needle: i32,
+                pick: prop::sample::Index,
+                use_present_needle: bool,
             ) {
-                let mut haystack = haystack.clone();
                 haystack.sort();
+                // Half the cases search for a value that IS present; a random
+                // i32 alone would almost never hit the "found" path.
+                let needle = if use_present_needle { haystack[pick.index(haystack.len())] } else { random_needle };
                 let runtime = tokio::runtime::Runtime::new().unwrap();
 
                 let response = runtime.block_on(search_request(haystack.clone(), needle));

@@ -1,0 +1,8 @@
+needle  5: correct = Some(2)
+           buggy   = Some(2)
+needle 10: correct = None
+           buggy   = None
+needle  4: correct = None
+           buggy   = HANGS (no answer after 500ms)
+needle  0: correct = None
+           buggy   = HANGS (no answer after 500ms)

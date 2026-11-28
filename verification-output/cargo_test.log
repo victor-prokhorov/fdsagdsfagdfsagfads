@@ -1,0 +1,16 @@
+   Compiling back v0.1.0 (/home/victorprokhorov/fdsagdsfagdfsagfads/back)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.38s
+     Running unittests src/main.rs (target/debug/build/back/aa6ad966a3087694/out/back-aa6ad966a3087694)
+
+running 2 tests
+test app::tests::find_needle_in_haystack ... ok
+test app::tests::property_tests::needle_is_at_the_right_index ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+     Running unittests src/bin/binary_search_standalone.rs (target/debug/build/back/c0a9b92dd81abe44/out/binary_search_standalone-c0a9b92dd81abe44)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

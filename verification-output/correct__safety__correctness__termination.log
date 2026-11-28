@@ -1,0 +1,46 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 94 and seed 3016663641091702901 with 16 workers on 16 cores with 3408MB heap and 64MB offheap memory [pid: 1] (Linux 7.2.15-76070215-generic amd64, Eclipse Adoptium 11.0.33 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /work/BinarySearch.tla
+Parsing file /tmp/tlc-11016260445336177116/Integers.tla (jar:file:/work/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-11016260445336177116/Sequences.tla (jar:file:/work/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-11016260445336177116/_TLCTrace.tla (jar:file:/work/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-11016260445336177116/Naturals.tla (jar:file:/work/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-11016260445336177116/TLC.tla (jar:file:/work/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-11016260445336177116/TLCExt.tla (jar:file:/work/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-11016260445336177116/FiniteSets.tla (jar:file:/work/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module BinarySearch
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module BinarySearch
+Starting... (2026-11-28 19:45:14)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Computed 128 initial states...
+Computed 256 initial states...
+Computed 512 initial states...
+Computed 1024 initial states...
+Finished computing initial states: 1764 distinct states generated at 2026-11-28 19:45:15.
+Progress(8) at 2026-11-28 19:45:15: 12,164 states generated, 10,400 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 10400 total distinct states at (2026-11-28 19:45:15)
+Finished checking temporal properties in 00s at 2026-11-28 19:45:15
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 9.9E-13
+12164 states generated, 10400 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 8.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 1 and the 95th percentile is 1).
+Finished in 01s at (2026-11-28 19:45:15)

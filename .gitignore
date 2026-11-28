@@ -1,0 +1,4 @@
+tlaplus/states/
+tlaplus/*_TTrace_*
+back/*.llbc
+lean/.lake/

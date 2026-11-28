@@ -1,0 +1,10 @@
+✔ [3611/3613] Built BinarySearchStandalone (1.5s)
+Build completed successfully (3613 jobs).
+BinarySearchProofs.lean:107:31: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BinarySearchProofs.lean:114:31: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'binary_search_standalone.binary_search_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'binary_search_standalone.binary_search_buggy_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]

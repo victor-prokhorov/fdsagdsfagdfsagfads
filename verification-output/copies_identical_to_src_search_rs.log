@@ -1,0 +1,2 @@
+binary_search: src/services.rs matches src/search.rs
+binary_search_buggy: verus/binary_search_buggy.rs matches src/search.rs
