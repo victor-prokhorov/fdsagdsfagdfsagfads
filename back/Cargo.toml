@@ -20,7 +20,10 @@ mime = "0.3"
 proptest = "1.4"
 
 [lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)', 'cfg(verus_only)'] }
 
 [package.metadata.kani]
 flags = ["--unwinding-assertions"]
+
+[package.metadata.verus]
+verify = true

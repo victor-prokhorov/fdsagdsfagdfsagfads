@@ -6,3 +6,4 @@
 - https://model-checking.github.io/kani/kani-tutorial.html
 - https://github.com/tokio-rs/axum/blob/main/examples/testing/src/main.rs
 - https://github.com/proptest-rs/proptest
+- https://github.com/verus-lang/verus

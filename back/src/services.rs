@@ -1,5 +1,6 @@
 pub const MAX_HAYSTACK_SIZE: usize = 5;
 
+#[cfg(not(verus_only))]
 pub fn binary_search(haystack: &[i32], needle: i32) -> Option<usize> {
     let mut left = 0;
     let mut right = haystack.len();
@@ -14,6 +15,49 @@ pub fn binary_search(haystack: &[i32], needle: i32) -> Option<usize> {
         }
     }
     None
+}
+
+#[cfg(verus_only)]
+use vstd::prelude::*;
+
+#[cfg(verus_only)]
+verus! {
+
+pub open spec fn is_sorted(haystack: Seq<i32>) -> bool {
+    forall|i: int, j: int| 0 <= i < j < haystack.len() ==> #[trigger] haystack[i] <= #[trigger] haystack[j]
+}
+
+pub fn binary_search(haystack: &[i32], needle: i32) -> (result: Option<usize>)
+    requires
+        is_sorted(haystack@),
+    ensures
+        match result {
+            Some(i) => i < haystack@.len() && haystack@[i as int] == needle,
+            None => forall|i: int| 0 <= i < haystack@.len() ==> haystack@[i] != needle,
+        }
+{
+    let mut left = 0;
+    let mut right = haystack.len();
+    while left < right
+        invariant
+            left <= right,
+            right <= haystack@.len(),
+            is_sorted(haystack@),
+            forall|i: int| (0 <= i < left || right <= i < haystack@.len()) ==> haystack@[i] != needle,
+            decreases right - left,
+    {
+        let mid = left + (right - left) / 2;
+        if haystack[mid] == needle {
+            return Some(mid);
+        } else if haystack[mid] < needle {
+            left = mid + 1;
+        } else {
+            right = mid;
+        }
+    }
+    None
+}
+
 }
 
 #[cfg(kani)]
