@@ -17,6 +17,7 @@ http-body-util = "0.1.5"
 [dev-dependencies]
 tower = "0.5"
 mime = "0.3"
+proptest = "1.4"
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
